@@ -1,0 +1,6 @@
+.DS_Store
+references/_incoming/*
+!references/_incoming/.gitkeep
+
+# Third-party reference images: kept locally, not published
+references/images/
