@@ -2,6 +2,18 @@
 
 A design system for research slides, documents and diagrams. Agents read the files directly. People inspect the same files through a small local viewer.
 
+## What it looks like
+
+A sample slide built only from the tokens: ink outlines on a light ground, a datum line, dashed links, cyan for a route and magenta for a state.
+
+![Sample slide: four plan diagrams from base to assign, with a cyan circulation route and one magenta room](docs/sample-slide.png)
+
+The palette, line weights and overlap rules. Colour is cyan, magenta and yellow over ink, and red appears only where magenta and yellow overlap.
+
+![Token sheet: colour swatches, five line weights with accent lines, and a three-circle CMY overlap diagram](docs/tokens.png)
+
+Both images are taken from `style/demo.html`, which also has a dark-ground version.
+
 ## Contents
 
 - `style/style-sheet.md` — the style sheet, split into decided and provisional rules.
