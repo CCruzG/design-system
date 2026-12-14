@@ -9,12 +9,13 @@
 - **Grounds:** a desaturated off-white, plus a dark mode. Both are in the system.
 - **Typeface:** IBM Plex. Sans, Serif and Mono.
 - **Ruled out:** glow and glass effects, and overcrowding. Saturation and dark grounds are not ruled out.
-- **Complex drawings:** detailed drawings get their own production subsystem. It is not designed yet.
+- **Complex drawings:** detailed drawings get their own production subsystem. It is not designed yet. Components and blocks do not cover complex drawings.
+- **Component scope:** components work in HTML and SVG. Any component must export to PNG. PNG export renders the component in a browser (headless Chrome), so tokens, fonts and blends stay live.
 - **Colour as line (tested 2026-11-11):** on light grounds, cyan and magenta work as lines or marks. Yellow does not, and is fill only. On dark grounds, all three work as lines or marks.
 - **Yellow overlay on dark grounds:** normal blend at 30% alpha. At higher alpha, light lines under it disappear.
-- **Overlaps on dark grounds:** screen blend at 60%. Label overlaps that matter, because greyscale loses the mix.
+- **Overlaps on dark grounds:** lighten blend at 80%. Label overlaps that matter, because greyscale loses the mix.
 - **Colour and meaning:** each colour in a view has one meaning. A view can use more than one colour if each has its own meaning. One colour never carries two meanings in the same view.
-- **Red:** red appears only as the overlap of magenta and yellow. It is never an accent or a fill on its own.
+- **Red:** on light grounds, red appears only as the overlap of magenta and yellow. It is never an accent or a fill on its own. Dark grounds have no red.
 - **Yellow in greyscale:** yellow does not survive as an accent in greyscale. In greyscale output, yellow is never the accent.
 - **Titles:** a title names the subject in a few words, as a noun phrase. No verbs, no signposting, no summary of the content. Explanation goes in a plain caption under the title or under each element.
   - "Input coding", not "The input becomes three codes".
@@ -42,6 +43,7 @@ Tested in `../experiments/cmyk-test/` (outside this package). Screen approximati
 - Use all three colours only for categories or overlaps.
 - Contrast against the ground: light — cyan 2.3:1, magenta 3.9:1; dark — cyan 7.2:1, magenta 4.3:1, yellow 15.5:1. Cyan lines on light fall below the usual 3:1, so meaning should not rest on the cyan line alone.
 - Body text stays in ink.
+- Labels stay in ink. A colour-coded label carries a small colour mark beside its text.
 - Coloured fills always have an outline, because yellow nearly disappears in greyscale.
 - A mixed colour means an overlap. Label overlaps that matter, because greyscale loses the mix.
 - Overprint mixing works on light grounds.
@@ -61,6 +63,8 @@ Measured and plain. Labels are short nouns. Text explains what the drawing canno
 ### Type roles
 Plex Sans for titles and text. Plex Serif for long reading. Plex Mono for labels. Two weights at most. Tracked capitals for short labels only.
 
+Sizes (tokens `--ds-size-*`): label 12 px, caption 14 px, text 16 px, title 24 px, statement 48 px. Fonts are bundled in `assets/fonts/`, so output needs no network.
+
 ### Lines (starting values at output size)
 
 | Line | Weight | Means |
@@ -68,7 +72,7 @@ Plex Sans for titles and text. Plex Serif for long reading. Plex Mono for labels
 | Datum | 2–3 pt | Ground line, main axis, primary structure |
 | Outline | 1–1.5 pt | The subject |
 | Secondary | 0.5 pt | Internal edges, connectors, leaders |
-| Hairline | 0.25 pt, or ink at 30% | Context, ghosted geometry, grids |
+| Hairline | 0.25 pt in print, at least 1 px on screen; ink at 30% | Context, ghosted geometry, grids |
 | Dashed | 0.5 pt | Projection or hidden edges |
 | Accent route | 1–1.5 pt, solid or dotted | The one path the reader should follow |
 

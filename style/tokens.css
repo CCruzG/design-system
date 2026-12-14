@@ -29,12 +29,19 @@
   --ds-weight-strong: 600;
   /* Provisional: tracked capitals for short labels only. */
   --ds-tracking-caps: 0.08em;
+  /* Provisional: type sizes (style sheet, Type). */
+  --ds-size-label: 12px;
+  --ds-size-caption: 14px;
+  --ds-size-text: 16px;
+  --ds-size-title: 24px;
+  --ds-size-statement: 48px;
 
   /* Lines at output size. Provisional (Lines table). Single values sit inside the stated range. */
   --ds-line-datum: 2.5pt;
   --ds-line-outline: 1.25pt;
   --ds-line-secondary: 0.5pt;
-  --ds-line-hairline: 0.25pt;
+  /* Screen floor: 1 px. Print keeps 0.25 pt (see the print block below). */
+  --ds-line-hairline: max(0.25pt, 1px);
   --ds-line-dashed: 0.5pt;
   --ds-line-accent: 1.25pt;
   --ds-dash: 4 3; /* SVG stroke-dasharray for projection or hidden edges */
@@ -49,8 +56,10 @@
   --ds-space-8: calc(var(--ds-space) * 8);
 }
 
-/* ---------- Semantic tokens, light ground ---------- */
-:root {
+/* ---------- Semantic tokens, light ground ----------
+   .ds-ground-light restores these values inside a dark page or block. */
+:root,
+.ds-ground-light {
   --ds-ground: var(--ds-paper);
   --ds-ink: var(--ds-black);
   /* Provisional: hairline context is ink at 30%. */
@@ -72,8 +81,10 @@
   --ds-yellow-overlay-alpha: 1;
 }
 
-/* ---------- Semantic tokens, dark ground ---------- */
-:root[data-theme="dark"] {
+/* ---------- Semantic tokens, dark ground ----------
+   .ds-ground-dark gives the same values to one block. They are defined once, here. */
+:root[data-theme="dark"],
+.ds-ground-dark {
   --ds-ground: var(--ds-black);
   --ds-ink: var(--ds-paper-dark);
   --ds-ink-hairline: color-mix(in srgb, var(--ds-ink) 30%, transparent);
@@ -83,14 +94,30 @@
   --ds-line-magenta: var(--ds-magenta);
   --ds-line-yellow: var(--ds-yellow);
 
-  /* Decided: overlaps on dark use screen at 60%. */
-  --ds-overlap-blend: screen;
-  --ds-overlap-alpha: 0.6;
+  /* Decided: overlaps on dark use lighten at 80%. */
+  --ds-overlap-blend: lighten;
+  --ds-overlap-alpha: 0.8;
   /* Decided: yellow overlay on dark uses normal blend at 30%. */
   --ds-yellow-overlay-blend: normal;
   --ds-yellow-overlay-alpha: 0.3;
 }
 
+/* ---------- Ground scopes: paint ----------
+   Use on a block so one page can show both grounds. */
+.ds-ground-light,
+.ds-ground-dark {
+  background: var(--ds-ground);
+  color: var(--ds-ink);
+}
+
+/* Print: the hairline returns to 0.25 pt. */
+@media print {
+  :root { --ds-line-hairline: 0.25pt; }
+}
+
+/* OS dark setting. CSS cannot share a selector list across a media query,
+   so this block keeps its own copy of the dark values. Keep it equal to the
+   dark block above. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ds-ground: var(--ds-black);
@@ -99,8 +126,8 @@
     --ds-line-cyan: var(--ds-cyan);
     --ds-line-magenta: var(--ds-magenta);
     --ds-line-yellow: var(--ds-yellow);
-    --ds-overlap-blend: screen;
-    --ds-overlap-alpha: 0.6;
+    --ds-overlap-blend: lighten;
+    --ds-overlap-alpha: 0.8;
     --ds-yellow-overlay-blend: normal;
     --ds-yellow-overlay-alpha: 0.3;
   }
@@ -109,7 +136,7 @@
 /*
   Rules these tokens cannot enforce (see style-sheet.md, Decided):
   - Each colour has one meaning per view.
-  - Red appears only as the magenta + yellow overlap. There is no red token.
+  - On light grounds, red appears only as the magenta + yellow overlap. Dark grounds have no red. There is no red token.
   - Yellow is never the accent in greyscale output.
   - Coloured fills always carry an outline (Provisional).
   - Body text stays in ink (Provisional).

@@ -1,0 +1,88 @@
+/*
+  components.css — one stylesheet for all components.
+  Requires ../style/tokens.css. Classes are prefixed ds-.
+  Every value is a var(--ds-*) token or a CSS keyword. No hard-coded colour,
+  size, weight or line value. Ground scopes (.ds-ground-*) live in tokens.css.
+*/
+
+/* ---------- Type sizes ----------
+   Sizes come from the --ds-size-* tokens. */
+.ds-label, .ds-caption, .ds-title {
+  color: var(--ds-ink);
+  fill: currentColor; /* SVG text */
+  line-height: normal;
+}
+
+/* ---------- label ---------- */
+.ds-label {
+  font-family: var(--ds-font-mono);
+  font-weight: var(--ds-weight-regular);
+  font-size: var(--ds-size-label);
+}
+.ds-label--caps {
+  text-transform: uppercase;
+  letter-spacing: var(--ds-tracking-caps);
+}
+/* Colour-coded labels keep the text in ink. A small square mark carries the
+   colour. HTML: ::before. SVG: a <rect class="ds-label-mark ds-label-mark--*">
+   before the <text>. The mark has an ink-hairline outline (coloured fills
+   always carry an outline). On light grounds --ds-line-yellow is none, so the
+   yellow mark is not painted there. */
+.ds-label--cyan::before, .ds-label--magenta::before, .ds-label--yellow::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: calc(var(--ds-space-1) / 2);
+  border: var(--ds-line-hairline) solid var(--ds-ink-hairline);
+  box-sizing: border-box;
+}
+.ds-label--cyan::before    { background: var(--ds-fill-cyan); }
+.ds-label--magenta::before { background: var(--ds-fill-magenta); }
+.ds-label--yellow::before  { background: var(--ds-line-yellow); }
+.ds-label-mark {
+  font-size: var(--ds-size-label);
+  width: 0.6em;
+  height: 0.6em;
+  stroke: var(--ds-ink-hairline);
+  stroke-width: var(--ds-line-hairline);
+}
+.ds-label-mark--cyan    { fill: var(--ds-fill-cyan); }
+.ds-label-mark--magenta { fill: var(--ds-fill-magenta); }
+.ds-label-mark--yellow  { fill: var(--ds-line-yellow); }
+
+/* ---------- caption ---------- */
+.ds-caption {
+  font-family: var(--ds-font-sans);
+  font-weight: var(--ds-weight-regular);
+  font-size: var(--ds-size-caption);
+  margin: 0;
+}
+.ds-figure { margin: 0; display: grid; gap: var(--ds-space-1); width: max-content; }
+
+/* ---------- title ---------- */
+.ds-title {
+  font-family: var(--ds-font-sans);
+  font-weight: var(--ds-weight-strong);
+  font-size: var(--ds-size-title);
+  margin: 0;
+}
+.ds-title-group { display: grid; gap: var(--ds-space-1); }
+
+/* ---------- connector (SVG shapes) ---------- */
+.ds-connector {
+  fill: none;
+  stroke: var(--ds-ink);
+  stroke-width: var(--ds-line-secondary);
+  stroke-linecap: butt;
+}
+.ds-connector--datum     { stroke-width: var(--ds-line-datum); }
+.ds-connector--outline   { stroke-width: var(--ds-line-outline); }
+.ds-connector--secondary { stroke-width: var(--ds-line-secondary); }
+.ds-connector--hairline  { stroke: var(--ds-ink-hairline); stroke-width: var(--ds-line-hairline); }
+.ds-connector--dashed    { stroke-width: var(--ds-line-dashed); stroke-dasharray: var(--ds-dash); }
+.ds-connector--cyan      { stroke: var(--ds-line-cyan);    stroke-width: var(--ds-line-accent); }
+.ds-connector--magenta   { stroke: var(--ds-line-magenta); stroke-width: var(--ds-line-accent); }
+.ds-connector--yellow    { stroke: var(--ds-line-yellow);  stroke-width: var(--ds-line-accent); }
+.ds-connector--arrow       { marker-end: url(#ds-arrow); }
+.ds-connector--arrow-start { marker-start: url(#ds-arrow); }
